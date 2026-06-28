@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Installation Form</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css"
+    />
+    <link 
+      rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Notepad styling for the Notes textarea */
+      .notepad-textarea {
+        background-color: #fff9e6 !important; /* Soft yellow paper tint */
+        background-image: linear-gradient(#e1d6b8 1px, transparent 1px) !important;
+        background-size: 100% 2em !important;
+        line-height: 2em !important;
+        padding-top: 0.5em !important;
+        font-family: 'Courier New', Courier, monospace; /* Typwriter/handwritten feel */
+        color: #2c3e50 !important;
+        border: 1px solid #d4c29d !important;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+      }
+      .notepad-textarea:focus {
+        border-color: #bfa15f !important;
+        box-shadow: 0 0 0 0.125em rgba(191, 161, 95, 0.25) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero is-primary is-bold">
+      <div class="hero-body">
+        <div class="container">
+          <h1 class="title">Customer Installation Entry</h1>
+        </div>
+      </div>
+    </section>
+
+    <form id="form" class="container m-4 pl-4" style="max-width: 600px;">
+      
+      <div class="field">
+        <label class="label">Customer Name</label>
+        <div class="control">
+          <input
+            class="input"
+            type="text"
+            placeholder="Enter customer name"
+            name="Customer Name"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Place</label>
+        <div class="control">
+          <input
+            class="input"
+            type="text"
+            placeholder="e.g., Living Room, Office, Kitchen"
+            name="Place"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Brand</label>
+        <div class="control">
+          <input
+            class="input"
+            type="text"
+            placeholder="Enter equipment brand"
+            name="Brand"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Model Type</label>
+        <div class="control">
+          <input
+            class="input"
+            type="text"
+            placeholder="Enter model type/number"
+            name="Model Type"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Serial Number</label>
+        <div class="control">
+          <input
+            class="input"
+            type="text"
+            placeholder="Enter serial number"
+            name="Serial Number"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Part Number</label>
+        <div class="control">
+          <input
+            class="input"
+            type="text"
+            placeholder="Enter part number"
+            name="Part Number"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Installation Date</label>
+        <div class="control">
+          <input
+            class="input"
+            type="date"
+            name="Installation Date"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Photos</label>
+        <div class="control">
+          <div class="file has-name is-fullwidth">
+            <label class="file-label">
+              <input
+                class="file-input"
+                type="file"
+                name="theFile"
+                id="fileInput"
+                accept="image/*"
+              />
+              <span class="file-cta">
+                <span class="file-icon">
+                  <i class="fas fa-upload"></i>
+                </span>
+                <span class="file-label"> Choose a photo… </span>
+              </span>
+              <span class="file-name" id="fileNameDisplay">
+                No file selected
+              </span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <input type="hidden" name="filename" id="actualFilename" />
+
+      <div class="field">
+        <div class="control">
+          <label class="checkbox">
+            <input type="checkbox" name="Agree To Terms" value="yes" required /> 
+            I agree to the terms and conditions
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Note / Additional Info</label>
+        <div class="control">
+          <textarea
+            class="textarea notepad-textarea"
+            placeholder="Write down any technical field notes here..."
+            name="Notes"
+            rows="6"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="field is-grouped">
+        <div class="control">
+          <button class="button is-primary" type="submit" id="submit-button">
+            Submit Data
+          </button>
+        </div>
+        <div class="control">
+          <button class="button is-danger is-light" type="button" id="cancel-button">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <div
+      id="message"
+      style="
+        display: none;
+        margin: 20px auto;
+        max-width: 600px;
+        padding: 15px;
+        border-radius: 4px;
+        font-weight: bold;
+        text-align: center;
+      "
+    ></div>
+
+    <script>
+      const form = document.getElementById("form");
+      const submitButton = document.getElementById("submit-button");
+      const cancelButton = document.getElementById("cancel-button");
+      const messageDiv = document.getElementById("message");
+      const fileInput = document.getElementById("fileInput");
+      const fileNameDisplay = document.getElementById("fileNameDisplay");
+
+      // Update displayed filename dynamically
+      fileInput.addEventListener("change", function () {
+        if (this.files && this.files.length > 0) {
+          fileNameDisplay.textContent = this.files[0].name;
+        } else {
+          fileNameDisplay.textContent = "No file selected";
+        }
+      });
+
+      // Reset application state on Cancel
+      cancelButton.addEventListener("click", function () {
+        form.reset();
+        fileNameDisplay.textContent = "No file selected";
+        messageDiv.style.display = "none";
+      });
+
+      // Base64 File Reader Helper
+      async function uploadFile(file) {
+        return new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = (e) => {
+            const data = e.target.result.split(",");
+            const obj = {
+              fileName: file.name,
+              mimeType: data[0].match(/:(\w.+);/)[1],
+              data: data[1],
+            };
+            resolve(obj);
+          };
+          fr.onerror = reject;
+          fr.readAsDataURL(file);
+        });
+      }
+
+      // Handle Form Submission
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        
+        // UI Submitting State
+        messageDiv.textContent = "Submitting data...";
+        messageDiv.style.display = "block";
+        messageDiv.style.backgroundColor = "#fffbeb";
+        messageDiv.style.color = "#b45309";
+        submitButton.disabled = true;
+        submitButton.classList.add("is-loading");
+
+        try {
+          const formData = new FormData(this);
+          const formDataObj = {};
+
+          // Map inputs to data object
+          for (let [key, value] of formData.entries()) {
+            formDataObj[key] = value;
+          }
+
+          // Process file attachment if present
+          if (fileInput.files.length > 0) {
+            const fileObj = await uploadFile(fileInput.files[0]);
+            formDataObj.fileData = fileObj;
+          }
+
+          // Google Apps Script API Endpoint
+          const scriptURL = "https://script.google.com/macros/s/AKfycbyfwVgVFxuwEWOngjCOPgfW7Wx7lSu9eC3lZL8JpfBHNmiKnMYKO5FcLKSM7Ja4caIvpA";
+          
+          const response = await fetch(scriptURL, {
+            redirect: "follow",
+            method: "POST",
+            body: JSON.stringify(formDataObj),
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8",
+            },
+          });
+
+          const data = await response.json();
+          
+          if (data.status === "success") {
+            messageDiv.textContent = data.message || "Data submitted successfully!";
+            messageDiv.style.backgroundColor = "#48c78e";
+            messageDiv.style.color = "white";
+            form.reset();
+            fileNameDisplay.textContent = "No file selected";
+          } else {
+            throw new Error(data.message || "Submission failed");
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          messageDiv.textContent = "Submission Error: " + error.message;
+          messageDiv.style.backgroundColor = "#f14668";
+          messageDiv.style.color = "white";
+        } finally {
+          // Re-enable UI elements
+          submitButton.disabled = false;
+          submitButton.classList.remove("is-loading");
+          setTimeout(() => {
+            messageDiv.textContent = "";
+            messageDiv.style.display = "none";
+          }, 5000);
+        }
+      });
+    </script>
+  </body>
+</html>
